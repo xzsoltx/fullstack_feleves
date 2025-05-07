@@ -23,7 +23,6 @@ namespace BACKEND.Controllers
         {
             var items = new List<Item>();
             var itemStrings = itemsRaw.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-            int idCounter = 1;
 
             foreach (var itemString in itemStrings)
             {
@@ -32,7 +31,6 @@ namespace BACKEND.Controllers
                 {
                     items.Add(new Item
                     {
-                        Id = idCounter++,
                         Name = parts[0].Trim(),
                         Size = size,
                         Value = value,
