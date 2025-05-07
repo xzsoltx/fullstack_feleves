@@ -43,6 +43,40 @@ namespace BACKEND.Controllers
             return items;
         }
 
-        
+        private Backpack SolveKnapsackProblem(List<Item> items, int capacity)
+        {
+            int n = items.Count;
+            var dp = new int[n + 1, capacity + 1];
+            for (int i = 1; i <= n; i++)
+            {
+                for (int w = 0; w <= capacity; w++)
+                {
+                    if (items[i - 1].Size <= w)
+                    {
+                        dp[i, w] = Math.Max(dp[i - 1, w], dp[i - 1, w - items[i - 1].Size] + items[i - 1].Value);
+                    }
+                    else
+                    {
+                        dp[i, w] = dp[i - 1, w];
+                    }
+                }
+            }
+            var resultBackpack = new Backpack 
+            {
+                Items = new List<Item>(), 
+                TotalValue = dp[n, capacity] 
+            };
+            int remainingCapacity = capacity;
+            for (int i = n; i > 0 && remainingCapacity > 0; i--)
+            {
+                if (dp[i, remainingCapacity] != dp[i - 1, remainingCapacity])
+                {
+                    resultBackpack.Items.Add(items[i - 1]);
+                    items[i - 1].IsIn = true;
+                    remainingCapacity -= items[i - 1].Size;
+                }
+            }
+            return resultBackpack;
+        }
     }
 }
