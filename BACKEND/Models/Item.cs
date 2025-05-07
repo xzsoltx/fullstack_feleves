@@ -1,6 +1,6 @@
 ﻿namespace BACKEND.Models
 {
-    public class Thing
+    public class Item
     {
         public int Id { get; set; }
         public string Name { get; set; }
