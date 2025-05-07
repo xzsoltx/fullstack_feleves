@@ -15,15 +15,34 @@ namespace BACKEND.Controllers
                 return BadRequest("Invalid input data.");
             }
             var items = ParseItems(inputData.ItemsRaw);
-            var backpack = new Backpack
-            {
-                Capacity = inputData.BackpackCapacity,
-                Item = items
-            };
-            backpack.TotalValue = CalculateTotalValue(backpack.Item);
-            backpack.IsFull = CheckIfBackpackIsFull(backpack.Item, backpack.Capacity);
-            return Ok(backpack);
+            var resultBackpack = SolveKnapsackProblem(items, inputData.BackpackCapacity);
+            return Ok(resultBackpack);
         }
 
+        private List<Item> ParseItems(string itemsRaw)
+        {
+            var items = new List<Item>();
+            var itemStrings = itemsRaw.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            int idCounter = 1;
+
+            foreach (var itemString in itemStrings)
+            {
+                var parts = itemString.Split(',');
+                if (parts.Length == 3 && int.TryParse(parts[1], out int size) && int.TryParse(parts[2], out int value))
+                {
+                    items.Add(new Item
+                    {
+                        Id = idCounter++,
+                        Name = parts[0].Trim(),
+                        Size = size,
+                        Value = value,
+                        IsIn = false
+                    });
+                }
+            }
+            return items;
+        }
+
+        
     }
 }

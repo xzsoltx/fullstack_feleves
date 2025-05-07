@@ -6,6 +6,6 @@
         public string Name { get; set; }
         public int Size { get; set; }
         public int Value { get; set; }
-        public bool FitsInBackpack { get; set; }
+        public bool IsIn { get; set; }
     }
 }
