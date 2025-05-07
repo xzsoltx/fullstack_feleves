@@ -61,19 +61,21 @@ namespace BACKEND.Controllers
             }
             var resultBackpack = new Backpack 
             {
-                Items = new List<Item>(), 
-                TotalValue = dp[n, capacity] 
+                SelectedItems = new List<Item>(), 
+                TotalValue = dp[n, capacity],
+                Capacity = capacity
             };
             int remainingCapacity = capacity;
             for (int i = n; i > 0 && remainingCapacity > 0; i--)
             {
                 if (dp[i, remainingCapacity] != dp[i - 1, remainingCapacity])
                 {
-                    resultBackpack.Items.Add(items[i - 1]);
+                    resultBackpack.SelectedItems.Add(items[i - 1]);
                     items[i - 1].IsIn = true;
                     remainingCapacity -= items[i - 1].Size;
                 }
             }
+            resultBackpack.IsFull = remainingCapacity == 0;
             return resultBackpack;
         }
     }
