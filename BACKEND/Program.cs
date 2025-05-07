@@ -1,3 +1,5 @@
+using Microsoft.OpenApi.Models;
+
 namespace BACKEND
 {
     public class Program
@@ -8,19 +10,25 @@ namespace BACKEND
             var builder = WebApplication.CreateBuilder(args);
 
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllers();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "BACKEND", Version = "v1" });
+            });
 
-            builder.Services.AddSwaggerGen();
-
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend",
+                    builder =>
+                    {
+                        builder.AllowAnyMethod()
+                               .AllowAnyHeader()
+                               .WithOrigins("http://localhost:5021");
+                    });
+            });
 
             var app = builder.Build();
-
-            app.UseRouting();
-            app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller}/{action=Index}/{id?}");
-
-            app.MapGet("/", () => "Hello World!");
 
             if (app.Environment.IsDevelopment())
             {
@@ -28,12 +36,8 @@ namespace BACKEND
                 app.UseSwaggerUI();
             }
 
-            app.UseCors(x => x
-                .AllowCredentials()
-                .AllowAnyMethod()
-                .AllowAnyHeader()
-                .WithOrigins("http://localhost:5500"));
-
+            app.UseCors("AllowFrontend");
+            app.MapControllers();
             app.Run();
         }
     }
