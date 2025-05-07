@@ -22,7 +22,8 @@ namespace BACKEND.Controllers
         private List<Item> ParseItems(string itemsRaw)
         {
             var items = new List<Item>();
-            var itemStrings = itemsRaw.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            var itemStrings = itemsRaw.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select( s => s.Trim()).Where(s => !string.IsNullOrWhiteSpace(s));
 
             foreach (var itemString in itemStrings)
             {
