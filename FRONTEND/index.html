@@ -14,7 +14,11 @@
 
             <div class="mb-3">
                 <label for="itemsInput" class="form-label">Tárgyak (név, méret, érték):</label>
-                <textarea type="text" class="form-control" id="itemsInput" rows="6" placeholder="pl.:\nfocilabda,30,10\nalma,4,10\nokostelefon,6,22" required></textarea>
+                <textarea type="text" class="form-control" id="itemsInput" rows="6" 
+                placeholder="pl.:
+                focilabda,30,10
+                alma,4,10
+                okostelefon,6,22" required></textarea>
                 <small class="form-text text-muted">Minden új tárgy új sorba írva.</small>
             </div>
 
@@ -24,7 +28,7 @@
                 <small class="form-text text-muted">Csak pozitív, egész szám adható meg.</small>
             </div>
 
-            <button onclick="submitData()" class="btn btn-primary mb-4">Számítás</button>
+            <button type="button" onclick="submitData()" class="btn btn-primary mb-4">Számítás</button>
         </form>
 
         <div id="legend" class="mb-4"></div>

@@ -3,15 +3,31 @@ async function submitData()
     const itemsRaw = document.getElementById('itemsInput').value;
     const backpackCapacity = parseInt(document.getElementById('capacityInput').value);
 
-    const response = await fetch('http://127.0.0.1:5021/BackpackApi', 
+    try
     {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ itemsRaw, backpackCapacity })
-    });
+        const response = await fetch('http://localhost:5021/BackpackApi', 
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ itemsRaw, backpackCapacity })
+        });
+
+        if (!response.ok)
+        {
+            throw new Error(`Hiba a szerver válaszában: ${response.status}`);
+        }
+    
 
     const solution = await response.json();
+
+    console.log("Szerver válasz: " + solution);
+
     renderResult(solution);
+    } catch (error) 
+    {
+        console.error("Hiba történt:", error);
+        alert("Hiba történt a kérés során: " + error.message);
+    }
 }
 
 function renderResult(backpack)
@@ -35,7 +51,7 @@ function renderResult(backpack)
             const cell = document.createElement('td');
             cell.className = "cell";
             cell.style.backgroundColor = color;
-            cell.title = '${item.name} (${item.size}, ${item.value})';
+            cell.title = `${item.name} (${item.size}, ${item.value})`;
             row.appendChild(cell);
         }
 
