@@ -8,3 +8,12 @@
     vertical-align: middle;
 }
 
+.cell 
+{
+    width: 25px;
+    height: 25px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: middle;
+    padding: 2px
+}
