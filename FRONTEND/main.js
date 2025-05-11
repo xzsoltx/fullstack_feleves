@@ -54,9 +54,6 @@ function renderResult(backpack)
     let currentRow = 0;
     let currentCol = 0;
 
-    const table = document.createElement('table');
-    table.className = "table table-bordered";
-
     const legend = document.getElementById('legend');
     legend.innerHTML = "<strong>Színjelölések:</strong><br>";
     legend.innerHTML += '<span class="color-box" style="background-color: white;"></span> Üres hely<br>';
@@ -89,6 +86,10 @@ function renderResult(backpack)
         const legendItem = '<span class="color-box" style="background-color: ' + color + ';"></span>' + item.name + ' (' + item.size + ', ' + item.value + ')<br>';
         legend.innerHTML += legendItem;
     });
+
+    
+    const table = document.createElement('table');
+    table.className = "table table-bordered";
 
     for (let i = 0; i < height; i++) 
     {
