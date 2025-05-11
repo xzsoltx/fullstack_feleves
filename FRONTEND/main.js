@@ -32,36 +32,77 @@ async function submitData()
 
 function renderResult(backpack)
 {
-    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F1C40F', '#8E44AD', '#E74C3C', '#3498DB', '#2ECC71'];
+    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F1C40F', '#8E44AD', '#E74C3C', '#3498DB', '#2ECC71', '#9B59B6', '#E67E22', '#1ABC9C', '#F39C12', '#D35400', '#2980B9', '#27AE60', '#8E44AD'];
+
+    const totalSize = backpack.backpackCapacity;
+    const height = Math.ceil(Math.sqrt(totalSize));
+    const width = Math.ceil(totalSize / height);
+
+    const grid = Array.from({ length: height }, () => Array(width).fill(null));
+
+    let currentRow = 0;
+    let currentCol = 0;
+
     const table = document.createElement('table');
     table.className = "table table-bordered";
 
-    const row = document.createElement('tr');
-
     const legend = document.getElementById('legend');
     legend.innerHTML = "<strong>Színjelölések:</strong><br>";
+    legend.innerHTML += '<span class="color-box" style="background-color: white;"></span> Üres hely<br>';
 
-    let totalSize = 0;
     backpack.selectedItems.forEach((item, index) => 
     {
+        let placed = 0;
         const color = colors[index % colors.length];
 
-        for (let i = 0; i < item.size; i++) 
+        while (placed < item.size) 
         {
-            const cell = document.createElement('td');
-            cell.className = "cell";
-            cell.style.backgroundColor = color;
-            cell.title = `${item.name} (${item.size}, ${item.value})`;
-            row.appendChild(cell);
+            if (currentRow >= height) 
+            { break; }
+
+            if (grid[currentRow][currentCol] === null) 
+            {
+                grid[currentRow][currentCol] = { ...item, color };
+                placed++;
+            }
+
+            currentCol++;
+            if (currentCol >= width) 
+            {
+                currentCol = 0;
+                currentRow++;
+            }
         }
 
         const legendItem = '<span class="color-box" style="background-color: ' + color + ';"></span>' + item.name + ' (' + item.size + ', ' + item.value + ')<br>';
         legend.innerHTML += legendItem;
-
-        totalSize += item.size;
     });
 
-    table.appendChild(row);
+    for (let i = 0; i < height; i++) 
+    {
+        const row = document.createElement('tr');
+        for (let j = 0; j < width; j++) 
+        {
+            const cell = document.createElement('td');
+            cell.className = "cell";
+
+            const currentCell = grid[i][j];
+
+            if (currentCell)
+            {
+                cell.style.backgroundColor = currentCell.color;
+                cell.innerHTML = currentCell.name + ' (' + currentCell.size + ', ' + currentCell.value + ')';
+            } 
+            else 
+            {
+                cell.style.backgroundColor = 'white';
+                cell.innerHTML = 'Üres hely';
+            }
+            row.appendChild(cell);
+        }
+        table.appendChild(row);
+    }
+
     const resultTable = document.getElementById('resultTable');
 
     resultTable.innerHTML = "<p><strong>Teljes érték:</strong> " + backpack.totalValue + "</p>";
