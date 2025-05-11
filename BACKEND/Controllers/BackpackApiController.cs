@@ -10,10 +10,6 @@ namespace BACKEND.Controllers
         [HttpPost]
         public IActionResult CalculateBackpack([FromBody] InputData inputData)
         {
-            if (inputData == null || string.IsNullOrEmpty(inputData.ItemsRaw) || inputData.BackpackCapacity <= 0)
-            {
-                return BadRequest("Invalid input data.");
-            }
             var items = ParseItems(inputData.ItemsRaw);
             var resultBackpack = SolveKnapsackProblem(items, inputData.BackpackCapacity);
             return Ok(resultBackpack);

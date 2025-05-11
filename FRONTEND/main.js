@@ -1,7 +1,13 @@
 async function submitData() 
 {
-    const itemsRaw = document.getElementById('itemsInput').value;
+    const itemsRaw = document.getElementById('itemsInput').value.trim();
     const backpackCapacity = parseInt(document.getElementById('capacityInput').value);
+
+    if (!itemsRaw || isNaN(backpackCapacity) || backpackCapacity <= 0)
+    {
+        alert("Kérlek, adj meg érvényes tárgyakat és kapacitást!");
+        return;
+    }
 
     try
     {
@@ -17,13 +23,13 @@ async function submitData()
             throw new Error(`Hiba a szerver válaszában: ${response.status}`);
         }
     
+        const solution = await response.json();
 
-    const solution = await response.json();
+        console.log("Szerver válasz: " + solution);
 
-    console.log("Szerver válasz: " + solution);
-
-    renderResult(solution);
-    } catch (error) 
+        renderResult(solution);
+    } 
+    catch (error) 
     {
         console.error("Hiba történt:", error);
         alert("Hiba történt a kérés során: " + error.message);
@@ -32,12 +38,16 @@ async function submitData()
 
 function renderResult(backpack)
 {
-    console.log(`Hátizsák kapacitás: ${backpack.backpackCapacity}, Magasság: ${backpack.height}, Szélesség: ${backpack.width}`);
-    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F1C40F', '#8E44AD', '#E74C3C', '#3498DB', '#2ECC71', '#9B59B6', '#E67E22', '#1ABC9C', '#F39C12', '#D35400', '#2980B9', '#27AE60', '#8E44AD'];
+    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F1C40F',
+                    '#8E44AD', '#E74C3C', '#3498DB', '#2ECC71', 
+                    '#9B59B6', '#E67E22', '#1ABC9C', '#F39C12', 
+                    '#D35400', '#2980B9', '#27AE60', '#8E44AD'];
 
-    const totalSize = backpack.backpackCapacity;
-    const height = Math.ceil(Math.sqrt(totalSize));
+    const totalSize = backpack.capacity;
+    const height = Math.floor(Math.sqrt(totalSize));
     const width = Math.ceil(totalSize / height);
+
+    console.log(`Hátizsák kapacitás: ${backpack.capacity}, Magasság: ${height}, Szélesség: ${width}`);
 
     const grid = Array.from({ length: height }, () => Array(width).fill(null));
 
@@ -51,8 +61,6 @@ function renderResult(backpack)
     legend.innerHTML = "<strong>Színjelölések:</strong><br>";
     legend.innerHTML += '<span class="color-box" style="background-color: white;"></span> Üres hely<br>';
 
-    alert("slectedItems.forEach előtt");
-
     backpack.selectedItems.forEach((item, index) => 
     {
         let placed = 0;
@@ -63,12 +71,10 @@ function renderResult(backpack)
 
         while (placed < item.size && attempts < maxAttempts) 
         {
-            if (currentRow >= height) 
-            { break; }
 
             if (currentRow < height && currentCol < width && grid[currentRow][currentCol] === null) 
             {
-                grid[currentRow][currentCol] = { ...item, color };
+                grid[currentRow][currentCol] = { color };
                 placed++;
             }
 
@@ -84,8 +90,6 @@ function renderResult(backpack)
         legend.innerHTML += legendItem;
     });
 
-    alert("slectedItems.forEach után");
-
     for (let i = 0; i < height; i++) 
     {
         const row = document.createElement('tr');
@@ -99,12 +103,10 @@ function renderResult(backpack)
             if (currentCell)
             {
                 cell.style.backgroundColor = currentCell.color;
-                cell.innerHTML = currentCell.name + ' (' + currentCell.size + ', ' + currentCell.value + ')';
             } 
             else 
             {
                 cell.style.backgroundColor = 'white';
-                cell.innerHTML = 'Üres hely';
             }
             row.appendChild(cell);
         }
