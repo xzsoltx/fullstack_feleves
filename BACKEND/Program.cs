@@ -24,7 +24,7 @@ namespace BACKEND
                     {
                         builder.AllowAnyMethod()
                                .AllowAnyHeader()
-                               .WithOrigins("http://localhost:5021");
+                               .WithOrigins("http://127.0.0.1:5500");
                     });
             });
 
