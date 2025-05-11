@@ -32,6 +32,7 @@ async function submitData()
 
 function renderResult(backpack)
 {
+    console.log(`Hátizsák kapacitás: ${backpack.backpackCapacity}, Magasság: ${backpack.height}, Szélesség: ${backpack.width}`);
     const colors = ['#FF5733', '#33FF57', '#3357FF', '#F1C40F', '#8E44AD', '#E74C3C', '#3498DB', '#2ECC71', '#9B59B6', '#E67E22', '#1ABC9C', '#F39C12', '#D35400', '#2980B9', '#27AE60', '#8E44AD'];
 
     const totalSize = backpack.backpackCapacity;
@@ -50,12 +51,17 @@ function renderResult(backpack)
     legend.innerHTML = "<strong>Színjelölések:</strong><br>";
     legend.innerHTML += '<span class="color-box" style="background-color: white;"></span> Üres hely<br>';
 
+    alert("slectedItems.forEach előtt");
+
     backpack.selectedItems.forEach((item, index) => 
     {
         let placed = 0;
         const color = colors[index % colors.length];
 
-        while (placed < item.size) 
+        let attempts = 0;
+        const maxAttempts = height * width;
+
+        while (placed < item.size && attempts < maxAttempts) 
         {
             if (currentRow >= height) 
             { break; }
@@ -77,6 +83,8 @@ function renderResult(backpack)
         const legendItem = '<span class="color-box" style="background-color: ' + color + ';"></span>' + item.name + ' (' + item.size + ', ' + item.value + ')<br>';
         legend.innerHTML += legendItem;
     });
+
+    alert("slectedItems.forEach után");
 
     for (let i = 0; i < height; i++) 
     {
