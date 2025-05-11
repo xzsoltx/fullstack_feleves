@@ -60,7 +60,7 @@ function renderResult(backpack)
             if (currentRow >= height) 
             { break; }
 
-            if (grid[currentRow][currentCol] === null) 
+            if (currentRow < height && currentCol < width && grid[currentRow][currentCol] === null) 
             {
                 grid[currentRow][currentCol] = { ...item, color };
                 placed++;
